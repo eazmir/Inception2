@@ -1,0 +1,25 @@
+
+server {
+        listen 80 default_server;
+        listen [::]:80 default_server;
+        root /var/www/wordpress/;
+        index index.html index.php;
+
+        server_name _;
+
+        location / {
+                # First attempt to serve request as file, then
+                # as directory, then fall back to displaying a 404.
+                try_files $uri $uri/ =404;
+        }
+
+        location ~ \.php$ {
+                include snippets/fastcgi-php.conf;
+                include fastcgi_params;
+                fastcgi_index index.php;
+                #fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+                #With php-cgi (or other tcp sockets):
+                fastcgi_pass wordpress:9000;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        }
+}

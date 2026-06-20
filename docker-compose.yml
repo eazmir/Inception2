@@ -1,0 +1,36 @@
+services:
+   
+  wordpress:
+    volumes:
+      - wordpress_data:/var/www/wordpress
+    build: ./src/WordPress
+    container_name: wordpress
+    networks:
+      - mynetwork
+  nginx:
+    volumes:
+      - wordpress_data:/var/www/wordpress
+    build:  ./src/nginx
+    container_name: nginx
+    ports:
+       - 8080:80
+    networks:
+      - mynetwork
+  mysql:
+    build: ./src/Mariadb
+    container_name: mariadb
+    ports:
+      - 3306:3306
+    restart: always
+    networks:
+      - mynetwork
+  
+volumes:
+  wordpress_data:
+networks:
+  mynetwork:
+      driver: bridge
+  
+
+    # depndence:mysql
+# 
